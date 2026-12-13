@@ -44,8 +44,8 @@ body{margin:0;color:var(--creme);font:400 18px/1.5 var(--mono);-webkit-font-smoo
 @keyframes respire{from{opacity:.45}to{opacity:1}}
 .grain{position:absolute;inset:-60px;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.11;animation:grain .9s steps(5) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-30px,-8px)}80%{transform:translate(26px,22px)}100%{transform:translate(0,0)}}
-main{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:flex-end;padding:3vh 8vw 3vh 4vw}
-.col{width:min(430px,100%);text-align:center}
+main{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:flex-end;padding:3vh 0 3vh 4vw}
+.col{width:min(430px,100%);text-align:center;margin-right:max(4vw,calc(33vw - 215px))}
 .col>*{animation:entre .9s ease-out both}
 .col>*:nth-child(1){animation-delay:.5s}.col>*:nth-child(2){animation-delay:.65s}.col>*:nth-child(3){animation-delay:.8s}.col>*:nth-child(4){animation-delay:.95s}.col>*:nth-child(5){animation-delay:1.05s}.col>*:nth-child(6){animation-delay:1.15s}.col>*:nth-child(n+7){animation-delay:1.3s}
 @keyframes entre{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
