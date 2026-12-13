@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>if(location.protocol==="http:"&&/(^|\.)barou\.be$/.test(location.hostname))location.replace("https://barou.be"+location.pathname+location.search)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barou, avant-première du 15 janvier</title>
 <link rel="canonical" href="https://barou.be/">
@@ -68,6 +69,8 @@ button[disabled]{opacity:.6;cursor:wait}
 .mini{font-size:13.5px;line-height:1.55;color:var(--doux);margin:18px 0 0;text-wrap:balance}
 .nb{white-space:nowrap}
 #merci{display:none;margin-top:34px;animation:none}
+.legal{font-size:12px;line-height:1.6;color:rgba(252,232,222,.6);margin:18px 0 0;text-wrap:balance}
+.legal a{color:inherit}
 .carton{position:relative;margin:0 8px;background:var(--creme);color:var(--bordeaux);padding:26px 26px 22px;transform:rotate(-2deg);animation:pose-carton .8s cubic-bezier(.2,1.2,.3,1) both;
   -webkit-mask:radial-gradient(circle 11px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
   mask:radial-gradient(circle 11px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
@@ -113,7 +116,7 @@ button[disabled]{opacity:.6;cursor:wait}
       <p class="err" id="err" role="alert"></p>
       <button type="submit" id="go">S'inscrire</button>
     </form>
-    <p class="mini">Gratuit, dans la limite des places. L'heure vous sera confirmée par <span class="nb">e-mail</span>. Soirée réservée aux plus de 18 ans. Vos coordonnées servent uniquement à organiser cette soirée. L'abus d'alcool nuit à la santé.</p>
+    <p class="mini">Gratuit, places limitées : nous vous confirmons votre place et l'heure par <span class="nb">e-mail</span>. Soirée réservée aux plus de 18 ans. L'abus d'alcool nuit à la santé.</p>
   </div>
   <div id="merci" role="status">
     <div class="carton">
@@ -122,9 +125,10 @@ button[disabled]{opacity:.6;cursor:wait}
       <p class="c3"><span id="m-nb"></span></p>
       <p class="c4">Vendredi 15 janvier 2027</p>
     </div>
-    <p class="suite">C'est noté. Vous recevrez l'heure par <span class="nb">e-mail</span>, à l'adresse <span id="m-mail"></span>.</p>
+    <p class="suite">Demande enregistrée. Nous vous confirmons votre place et l'heure par <span class="nb">e-mail</span>, à l'adresse <span id="m-mail"></span>.</p>
     <p id="apercu" hidden>Mode aperçu : la page n'est pas encore reliée à une boîte de réception, l'inscription n'a pas été enregistrée.</p>
   </div>
+  <p class="legal">Vos coordonnées nous sont transmises par <span class="nb">e-mail</span> (service FormSubmit) et servent uniquement à organiser cette soirée. Pour les faire supprimer : <a href="mailto:clement.thillen@gmail.com">clement.thillen@gmail.com</a>.<br>Barou est une enseigne de Nacte SRL, rue des Tanneries 1, 6840 Neufchâteau. BCE 0795.309.037.</p>
 </div>
 </main>
 <script>
@@ -156,7 +160,7 @@ var ENDPOINT = "https://formsubmit.co/ajax/clement.thillen@gmail.com";
     if(!ENDPOINT){fin(true);return}
     go.disabled=true;go.textContent='Envoi...';
     var n=document.getElementById('nb').value;
-    var data={_subject:'Avant-première Barou : '+v('prenom')+' '+v('nom')+' ('+n+')',_template:'table',_captcha:'false','Prénom':v('prenom'),'Nom':v('nom'),'E-mail':v('email'),'Personnes':n,'Soirée':'Avant-première du vendredi 15 janvier 2027'};
+    var data={_subject:'Avant-première Barou : '+v('prenom')+' '+v('nom')+' ('+n+')',_template:'table',_captcha:'false',name:v('prenom')+' '+v('nom'),email:v('email'),_replyto:v('email'),'Personnes':n,'Soirée':'Avant-première du vendredi 15 janvier 2027'};
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
       .then(function(j){if(String(j.success)!=='true')throw 0;fin(false)})
