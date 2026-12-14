@@ -121,9 +121,9 @@ button[disabled]{opacity:.6;cursor:wait}
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="err" id="err" role="alert"></p>
       <div id="secours" hidden>
-        <p>L'inscription en ligne ne répond pas pour l'instant. Votre demande est prête&nbsp;: envoyez-la par <span class="nb">e-mail</span>, en un geste.</p>
+        <p>Nous n'avons pas encore reçu la confirmation de votre inscription. Patientez quelques secondes ou, pour être certain qu'elle nous parvienne, envoyez-la par <span class="nb">e-mail</span>.</p>
         <a id="sec-mail" class="btn2" href="#">Envoyer par <span class="nb">e-mail</span></a>
-        <p class="sec2">Une fois l'<span class="nb">e-mail</span> parti, c'est enregistré&nbsp;: nous vous confirmons votre place par retour. Vous pouvez aussi réessayer dans quelques minutes.</p>
+        <p class="sec2">Le message est déjà rédigé, il ne reste qu'à l'envoyer. Nous vous confirmons votre place par retour.</p>
       </div>
       <button type="submit" id="go">S'inscrire</button>
     </form>
@@ -172,20 +172,20 @@ var ENDPOINT = "https://formsubmit.co/ajax/clement.thillen@gmail.com";
     go.disabled=true;go.textContent='Envoi...';
     var n=document.getElementById('nb').value;
     var data={_subject:'Avant-première Barou : '+v('prenom')+' '+v('nom')+' ('+n+')',_template:'table',_captcha:'false',name:v('prenom')+' '+v('nom'),email:v('email'),_replyto:v('email'),'Personnes':n,'Soirée':'Avant-première du vendredi 15 janvier 2027'};
-    var ctl=window.AbortController?new AbortController():null, fini=false;
-    function echec(){
-      if(fini)return; fini=true; clearTimeout(to);
+    function secours(){
       go.disabled=false;go.textContent="Réessayer";
       var corps="Bonjour,\n\nJe souhaite m'inscrire à l'avant-première du Barou, le vendredi 15 janvier 2027.\n\nNom : "+v('prenom')+' '+v('nom')+"\nE-mail : "+v('email')+"\nNombre de personnes : "+n+"\n\nMerci !";
       document.getElementById('sec-mail').href='mailto:clement.thillen@gmail.com?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(corps);
       document.getElementById('secours').hidden=false;
     }
-    var to=setTimeout(function(){if(ctl)ctl.abort();echec()},12000);
+    /* Le service peut enregistrer la demande mais tarder à répondre : on n'annule pas l'envoi,
+       on propose seulement l'e-mail au bout de 12 s. Si la réponse arrive ensuite, le carton s'affiche. */
+    var to=setTimeout(secours,12000);
     document.getElementById('secours').hidden=true;
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(j){if(String(j.success)!=='true')throw 0;if(fini)return;fini=true;clearTimeout(to);fin(false)})
-      .catch(echec);
+      .then(function(j){if(String(j.success)!=='true')throw 0;clearTimeout(to);document.getElementById('secours').hidden=true;fin(false)})
+      .catch(function(){clearTimeout(to);secours()});
   });
 })();
 </script>
